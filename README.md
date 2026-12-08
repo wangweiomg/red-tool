@@ -25,6 +25,7 @@
 | `west-myth-history/` | 西方神话与圣史 | 0.1.0 | 已重新上传并生成新预览 | 西方神话/圣经/宗教史 33 件大事 |
 | `life-common-sense/` | 生活常识小考 | 0.1.0 | 已送审，审核中 | 七类 210 题 + 练习/挑战/错题本 |
 | `city-hiking-guide/` | 北京徒步指南 | 0.1.0 | 已送审，审核中 | 北京 10 条路线 + 难度/亲子筛选 + 分享图 |
+| `risk-overseas-quiz/` | 出海风控自测表 | 0.1.0 | 已送审，审核中 | 30 题风控盲区自测 + 反欺诈规则优先级计算器 |
 
 - 时间健康指数 appId：`6afe917a3894b300155e85e7`
 - 平台环境：`prod`；三方来源：`thirdAgent`
@@ -153,6 +154,12 @@ red-tool/
     ├── publish/
     ├── tests/
     └── city-hiking-guide.zip
+├── risk-overseas-quiz/
+    ├── README.md
+    ├── dist/                      # 30 题风控盲区自测 + 规则优先级计算器
+    ├── publish/
+    ├── tests/
+    └── risk-overseas-quiz.zip
 ```
 
 ### 目录约定
@@ -210,6 +217,7 @@ node history-chronicle/tests/engine.test.js
 node west-myth-history/tests/engine.test.js
 node life-common-sense/tests/engine.test.js
 node city-hiking-guide/tests/engine.test.js
+node risk-overseas-quiz/tests/engine.test.js
 
 # 生成 ZIP（根目录直接是 index.html）
 python3 scripts/package.py game-2048/dist game-2048/game-2048.zip

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#131f30"/>
+      <stop offset="1" stop-color="#0c1522"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <circle cx="790" cy="180" r="260" fill="#14b8a6" opacity="0.07"/>
+  <circle cx="90" cy="1080" r="300" fill="#2dd4bf" opacity="0.05"/>
+
+  <g font-family="Noto Sans CJK SC, sans-serif">
+    <text x="450" y="240" text-anchor="middle" font-size="34" letter-spacing="10"
+          fill="#2dd4bf">OVERSEAS RISK CHECK</text>
+    <text x="450" y="340" text-anchor="middle" font-size="96" font-weight="700"
+          fill="#f2f7fc">出海风控自测表</text>
+    <text x="450" y="430" text-anchor="middle" font-size="40" fill="#8ea3b8"
+          >30 题扫描盲区 · 规则优先级计算</text>
+  </g>
+
+  <g transform="translate(450 610)">
+    <path d="M0 -150l165 62v120c0 108-66 196-165 241-99-45-165-133-165-241v-120z"
+          fill="url(#shield)"/>
+    <path d="M0 -103l125 47v85c0 82-50 147-125 184-75-37-125-102-125-184v-85z"
+          fill="#0c1522"/>
+    <path d="M-63 -30l43 43 90-98" fill="none" stroke="#2dd4bf" stroke-width="16"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g font-family="Noto Sans CJK SC, sans-serif" text-anchor="middle">
+    <text x="120" y="930" font-size="31" fill="#2dd4bf">设备指纹</text>
+    <text x="290" y="930" font-size="31" fill="#2dd4bf">收款账户</text>
+    <text x="460" y="930" font-size="31" fill="#fbbf24">冷启动额度</text>
+    <text x="630" y="930" font-size="31" fill="#f87171">DPD 口径</text>
+    <text x="800" y="930" font-size="31" fill="#2dd4bf">多头</text>
+    <text x="222" y="993" font-size="31" fill="#8ea3b8">关系行为</text>
+    <text x="570" y="993" font-size="31" fill="#8ea3b8">六大盲区全覆盖</text>
+
+    <rect x="190" y="1060" width="520" height="2" fill="#1d2f45"/>
+    <text x="450" y="1125" font-size="34" fill="#b9c7d6">粗分 + 分层诊断 · 缺口提示</text>
+  </g>
+</svg>

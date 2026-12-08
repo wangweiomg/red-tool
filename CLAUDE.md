@@ -137,6 +137,12 @@ red-tool/
     ├── tests/
     ├── city-hiking-guide.zip
     └── README.md
+├── risk-overseas-quiz/
+    ├── dist/
+    ├── publish/
+    ├── tests/
+    ├── risk-overseas-quiz.zip
+    └── README.md
 ```
 
 - **一个小工具一个目录、一个 ZIP**；不要把两个工具的 `dist` 或 ZIP 混在一起。
@@ -168,6 +174,7 @@ node history-chronicle/tests/engine.test.js
 node west-myth-history/tests/engine.test.js
 node life-common-sense/tests/engine.test.js
 node city-hiking-guide/tests/engine.test.js
+node risk-overseas-quiz/tests/engine.test.js
 
 # 语法
 node --check game-2048/dist/engine.js
@@ -591,19 +598,29 @@ node "$HOME/.claude/skills/redapp-cli/scripts/ensure-cli.mjs"
 ### 生活常识小考
 
 - 目录：`life-common-sense/`
-- 版本：`0.1.0`
-- 状态：七类 210 题已送审，审核中（截至 2026-11-26）
-- appId：`6b07e65bfae1a50015241526`（`status=1 审核中`）
+- 版本：`0.3.0`（本地）
+- 状态：`0.1.0`（七类 210 题）已发布；`0.2.0`（新增 8 道人情世故题）内容已被 `0.3.0` 取代，预览作废；`0.3.0`（社交 68 题、共 248 题）已送审，审核中（截至 2026-12-01）
+- 注意：`status` 接口缓存仍返回 `0.1.0` 已发布，版本以 `list` 的 `0.3.0` 为准
+- appId：`6b07e65bfae1a50015241526`（`list` 显示 `0.1.0` 已发布）
 - 定位：职场 / 社交 / 医院 / 交通 / 生活 / 法律 / 厨房七类常识答题
-- 题库：210 题（每类 30 题），每题 4 选项 + 解析
+- 题库：248 题（社交 68，其余每类 30），每题 4 选项 + 解析；新增题围绕「只谈利弊、不碰上层利益、失言与实话、看破不说破、比较心理、客气与边界、交心慢绝交快、看人性与规矩」等人情世故经验
 - 模式：首页用标签选择分类后开始练习（每组 10 题）、综合挑战（20 题，七类尽量均衡，答对 16 题通过）、错题重练
 - 功能：累计答题、正确率、练习组数、错题本；答对自动移出错题本，可手动移除
 - 存储：`lifequiz.v1.state`（`profile` / `wrongBook`）；仅用 `window.xhs.miniTool` Storage，缺失时降级为页面内数据并提示
 - 实现：纯静态 H5；`data.js` + `engine.js` + `app.js` + `style.css`；经典外置脚本
 - 素材：`publish/icon-512.png`（512×512，PNG，约 27 KB）、`publish/cover-900x1200.png`（900×1200，PNG，3:4，约 275 KB）；SVG 源文件同目录
-- 包体（七类 210 题）：35,239 B；本地 ZIP SHA-256 `72ac326b15df0339b07da1c537b7135a6d5980160504bbd25c5e9613307a73bf`（md5 `0be7220dc451b68a353bceb35d96940d`）
+- 包体（七类 248 题）：42,012 B；本地 ZIP SHA-256 `ca65126c79288d19c1ab9a1377616cdca5a047163ed6b77730fbbedcf66607f7`（md5 `97fba8ffa0cf67848e3afefa3aca46f4`）
+- 包体（七类 218 题，0.2.0）：37,122 B；本地 ZIP SHA-256 `1a709bcd92bcd832e956885525baddf6b7b7ef03c8be31e3e7eced6a853262bf`（md5 `d8e4435b3d9808d6a55df1149eba3160`）
+- 包体（七类 210 题，已送审）：35,239 B；本地 ZIP SHA-256 `72ac326b15df0339b07da1c537b7135a6d5980160504bbd25c5e9613307a73bf`（md5 `0be7220dc451b68a353bceb35d96940d`）
 - 主题：米黄底、陶土橙主色；分类用一排可选标签，不再使用大选择卡；答题对错用橄榄绿 / 砖红区分
-- 已送审代码包 fileId：`red_app/Bg-zNvJ0RxNVHKnrAWzV7DlJFzDmCjdScgmMnt5XomX8WEs.zip`
+- `0.3.0` 已送审代码包 fileId：`red_app/MMchnlc6_txcqrStxf3-WX-C_SEYvq_Ib4S4L6TxSyMHo6U.zip`
+- `0.3.0` 送审记录：2026-12-01 21:50 提交成功（`status=1 审核中`）；提交 payload 哈希 `2794c751aea4dd1b2e56b65bbfc483896ca8462a355fb2969387d85e68a43f8c`
+- `0.3.0` 预览 appId：`6b0e7a95261c1b0015ec68cc`；预览二维码：`~/.local/state/redapp-cli/life-common-sense/2026-12-01-preview-2/preview-qr-20261201-2.png`
+- `0.3.0` 操作记录：`~/.local/state/redapp-cli/life-common-sense/2026-12-01-preview-2/session.json`
+- `0.2.0` 已上传代码包 fileId（内容已被 0.3.0 取代）：`red_app/N3LWdoqCtf0vY_9dL8gh635sAtehumwzP0NuG0Td644z-sM.zip`
+- `0.2.0` 预览 appId（已作废）：`6b0e37193894b30015050145`；预览二维码：`~/.local/state/redapp-cli/life-common-sense/2026-12-01-preview/preview-qr-20261201-1.png`
+- `0.2.0` 操作记录：`~/.local/state/redapp-cli/life-common-sense/2026-12-01-preview/session.json`
+- 已送审代码包 fileId（0.1.0）：`red_app/Bg-zNvJ0RxNVHKnrAWzV7DlJFzDmCjdScgmMnt5XomX8WEs.zip`
 - 上一版（五类 100 题，已作废）代码包 fileId：`red_app/YlVzadBtWV9W4zbE0y91Y5NCjUnpdo6YreNC1z7E-gSF1Xo.zip`
 - 图标 fileId：`red_skill_tool_image/qUKvWSCqr8zhz-3GWliJpemlfG_gPQ8YrOL2svJzeQh3Qc4.png`
 - 封面 fileId：`red_skill_tool_image/FDhbzZib2Dj0EAbbHGIKbpwzxzbRjjetYLl3WCScDvndt6E.png`
@@ -612,7 +629,7 @@ node "$HOME/.claude/skills/redapp-cli/scripts/ensure-cli.mjs"
 - 上一版预览 appId（已作废）：`6b07d14c3894b3001504da66`；操作记录：`~/.local/state/redapp-cli/life-common-sense/2026-11-26-warm-preview/session.json`
 - 上一版（青色主题，已作废）代码包 fileId：`red_app/LTE1topwij0rlwKLTFuasL462qWfxbip7WlKIXDi0UBm0Aw.zip`；预览 appId：`6b07cf4c261c1b0015ec3ed9`；操作记录：`~/.local/state/redapp-cli/life-common-sense/2026-11-26-upload-preview/session.json`
 - 单元测试：`node life-common-sense/tests/engine.test.js`
-- 已知限制：题库人工整理，医疗/法规内容送审前需逐题复核；未真机验证
+- 已知限制：题库人工整理，医疗/法规与新增 38 道人情世故题送审前需逐题复核；人情世故题属民间经验总结，已在题解与免责声明中注明非绝对准则；未真机验证
 
 ### 城市徒步指南（北京单城版）
 
@@ -636,6 +653,32 @@ node "$HOME/.claude/skills/redapp-cli/scripts/ensure-cli.mjs"
 - 上一版（北京 5 条，已作废）代码包 fileId：`red_app/v0m-cpCN_OLO91LYbrjeTyf-nNVzmRvfASOdQCem2fdA2ZQ.zip`；预览 appId：`6b0a37defae1a500152425b9`；操作记录：`~/.local/state/redapp-cli/city-hiking-guide/2026-11-28-beijing-preview/session.json`
 - 单元测试：`node city-hiking-guide/tests/engine.test.js`
 - 已知限制：路线数据为常见走法约数，未接入地图/轨迹/天气；分享入口依赖平台版本；未真机验证
+
+### 出海风控自测表
+
+- 目录：`risk-overseas-quiz/`
+- 版本：`0.1.0`
+- 状态：已送审，审核中（截至 2026-12-09）
+- appId：`6b182ee1fae1a500156a3502`（`status=1 审核中`；`history` 对该新 appId 报「小工具不存在」，以 `status`/`list` 为准）
+- 定位：出海信贷团队的风控规则盲区自测 + 反欺诈规则优先级计算，纯离线 H5，无平台能力依赖
+- 模块一「风控盲区自测」：30 题、6 维度（设备指纹 / 收款账户 / 额度策略 / 逾期定义 / 身份多头 / 关系行为），每题 4 选项各带风险分（0=稳健，1=小注意，2=盲区，3=高危盲区）与解析；判分按每题最高风险归一（每题满分 3，总分 90，每层 15）；结果出粗分 + 等级（低危 0–10 / 中危 11–25 / 高危 26–90）+「最可能在那一层出问题」+ 六层条形图 + 需关注回答回顾
+- 模块二「规则优先级计算器」：五个信号类型（身份 / 设备 / 关系 / 行为 / 多头）竖向排列各填大致规则数量，总数自动合计；输出覆盖度、「实际占比 vs 建议占比」明细（缺口层高亮）与「下一优先补 ×× 层」缺口提示；规则：未覆盖层按 身份→设备→行为→多头→关系 补第一缺口；全覆盖但 <15 条 → 补最薄层（并列先补建议占比高者）；15–59 条 → 补「实际占比与建议占比（20/25/25/20/10%）差距最大」的层；≥60 条 → 质量优先不再补层
+- 实现：`data.js` + `engine.js` + `app.js` + `style.css`，经典外置脚本，ES2017 / Chrome 61 基线，深蓝风控主题
+- 存储：`riskquiz.v1.state`（自测次数、历史最低粗分、上次薄弱层、计算器上次输入、声音开关）；仅 `window.xhs.miniTool` Storage，失败降级为页内数据并提示，不回退浏览器存储
+- 声音：音效默认开（选答案按风险播不同提示音、翻页、计算、完成），背景音乐默认开（C 大调五声音阶音乐盒 + C–Am–F–G 慢速和弦，32 步约 12.8 秒循环，Web Audio 合成）；开关保存在 `riskquiz.v1.state` 的 `sound` 字段；首次触摸解锁音频，切后台暂停
+- 0.1.0 修复：选项选中后「下一题」按钮不可用——`classList.add('')` 空 token 抛异常中断了 `pickOption`；修复为每选项统一加 `mark-<cls>`，且「下一题」按钮常驻答题卡内（未选时禁用置灰），答完自动滚到按钮
+- 素材：`publish/icon-512.png`（512×512）、`publish/cover-900x1200.png`（900×1200，3:4）；SVG 源文件同目录
+- 包体：29,439 B；本地 ZIP SHA-256 `6f2ed691a08d6ed0a10d05000d4e548e862989414e61f9ab904ed594967e5eff`（md5 `3ded4a62107dbe036af98f6bec3fd3a8`）
+- 已送审代码包 fileId：`red_app/c3bzkCVmE9-Qjr5ZURjedUbKJCHJnd_LazpDvzVhpI7wSVE.zip`
+- 此前已上传代码包 fileId（均已被新包取代）：`red_app/u28A7AhcbyuoJsvO5gcp4XMbwitleuSraKmh3I6CqgI9OGo.zip`（音频版/勾选计算器）、`red_app/zD1JwzCd8XLQhJYnZJ9IhfmxrHDxMt4zDvBm2EJNWXslCFU.zip`（无音频版）
+- 图标 fileId：`red_skill_tool_image/Cno_Aq4uAolw697hAP8dm6CV8mbeZFjRQ7wBn025yEvJYMU.png`
+- 封面 fileId：`red_skill_tool_image/j7_by4qmMqwEW0hZtZi_XAdhY-Fxkk4Mku70NK7_WlPel78.png`
+- 送审预览 appId：`6b182dca53ca3e0015fb89c5`；预览二维码：`~/.local/state/redapp-cli/risk-overseas-quiz/2026-12-08-upload-preview/preview-qr-20261209-2.png`（用户已回复「预览通过，可以送审」）
+- 操作记录：`~/.local/state/redapp-cli/risk-overseas-quiz/2026-12-08-upload-preview/session.json`
+- 类目：`learning_education`；权限：无（authorizations 为空数组）
+- 待办：审核结果跟进；平台模拟器、Android 真机、iOS 真机验证
+- 单元测试：`node risk-overseas-quiz/tests/engine.test.js`
+- 内容边界：题目与解析为行业通识整理，内置免责声明（不构成风控/合规决策依据）；不涉及真实客户数据；DPD/首逾/迁徙率采用行业通用口径，不同国家监管口径有差异，审核期内如被驳回需逐题复核
 
 ## 操作记录
 
