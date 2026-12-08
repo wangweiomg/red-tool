@@ -22,7 +22,7 @@ const Qs = Data.questions;
 
 assert.ok(Data && Engine, 'data and engine exist');
 assert.strictEqual(Meta.categories.length, 7, 'seven categories');
-assert.strictEqual(Qs.length, 210, '210 questions');
+assert.strictEqual(Qs.length, 248, '248 questions');
 assert.strictEqual(Meta.practiceCount, 10, 'practice count');
 assert.strictEqual(Meta.challengeCount, 20, 'challenge count');
 assert.strictEqual(Meta.challengePass, 16, 'challenge pass line');
@@ -45,8 +45,18 @@ for (const q of Qs) {
 }
 
 const counts = Engine.countByCategory(Qs, Meta.categories);
+const expectedCounts = {
+  work: 30,
+  social: 68,
+  hospital: 30,
+  traffic: 30,
+  life: 30,
+  legal: 30,
+  kitchen: 30
+};
 for (const cat of Meta.categories) {
-  assert.strictEqual(counts[cat.id], 30, '30 questions for ' + cat.id);
+  assert.strictEqual(counts[cat.id], expectedCounts[cat.id],
+    expectedCounts[cat.id] + ' questions for ' + cat.id);
 }
 
 // 分类练习
